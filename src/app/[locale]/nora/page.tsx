@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: NoraPageProps): Promise<Metad
   const isChinese = locale === 'zh';
 
   return {
-    title: isChinese ? '诺日格拉 — 主页' : 'Nora',
+    title: { absolute: isChinese ? '诺日格拉 — 主页' : 'Nora' },
     description: isChinese
       ? '诺日格拉的个人主页：国际商务硕士在读，专注运营执行与跨团队协作。'
       : "Nora's personal homepage: incoming International Business master's student focused on operations execution and cross-team collaboration.",

@@ -6,10 +6,24 @@ import BlogSpotlight from '@/components/landing/BlogSpotlight';
 import MetricTiles from '@/components/landing/MetricTiles';
 import ContributionsChart from '@/components/landing/ContributionsChart';
 import AboutBand from '@/components/landing/AboutBand';
+import type { Metadata } from 'next';
+import { createPageJsonLd, createPageMetadata, JsonLdScript } from '@/lib/seo';
 
-export default function Home() {
+type PageProps = {
+  params: Promise<{ locale: string }>;
+};
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  return createPageMetadata('home', locale);
+}
+
+export default async function Home({ params }: PageProps) {
+  const { locale } = await params;
+
   return (
     <div className="landing-page-shell min-h-screen bg-white dark:bg-[#0a0a0a] font-[family-name:var(--font-geist-sans)]">
+      <JsonLdScript data={createPageJsonLd('home', locale)} />
       <SiteNav />
 
       <Hero />

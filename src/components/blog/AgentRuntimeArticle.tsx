@@ -1,8 +1,12 @@
 import Link from 'next/link';
+import ArticleByline from '@/components/blog/ArticleByline';
+import { localizedPath } from '@/lib/seo';
 import SiteNav from '@/components/landing/SiteNav';
 
 type Props = {
   locale: string;
+  publishedTime: string;
+  modifiedTime?: string;
 };
 
 const stepAccents = [
@@ -402,10 +406,10 @@ const articleCopy = {
   },
 } as const;
 
-export default function AgentRuntimeArticle({ locale }: Props) {
+export default function AgentRuntimeArticle({ locale, publishedTime, modifiedTime }: Props) {
   const isEnglish = locale === 'en';
   const copy = isEnglish ? articleCopy.en : articleCopy.zh;
-  const backHref = `/${isEnglish ? 'en' : 'zh'}`;
+  const backHref = localizedPath(locale);
 
   return (
     <main className="min-h-screen bg-[#fafafa] text-[#171717] dark:bg-[#050505] dark:text-[#ededed] font-[family-name:var(--font-geist-sans)]">
@@ -424,6 +428,11 @@ export default function AgentRuntimeArticle({ locale }: Props) {
             <h1 className="mt-5 max-w-4xl text-4xl font-semibold leading-tight text-[#111111] dark:text-white sm:text-5xl lg:text-6xl">
               {copy.title}
             </h1>
+            <ArticleByline
+              locale={locale}
+              publishedTime={publishedTime}
+              modifiedTime={modifiedTime}
+            />
             <p className="mt-6 max-w-3xl text-lg leading-8 text-[#4d4d4d] dark:text-[#b8b8b8]">
               {copy.intro}
             </p>

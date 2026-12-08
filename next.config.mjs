@@ -13,11 +13,28 @@ const withNextIntl = createNextIntlPlugin({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   outputFileTracingRoot: projectRoot,
+  outputFileTracingIncludes: {
+    '/api/og': [
+      './node_modules/geist/dist/fonts/geist-sans/Geist-Regular.ttf',
+      './node_modules/geist/dist/fonts/geist-sans/Geist-SemiBold.ttf',
+      './node_modules/geist/dist/fonts/geist-mono/GeistMono-Medium.ttf',
+      './node_modules/@fontsource/noto-sans-sc/files/noto-sans-sc-chinese-simplified-700-normal.woff',
+    ],
+  },
   images: {
     remotePatterns: [{ protocol: 'https', hostname: 'ghchart.rshah.org' }],
   },
   async headers() {
     return [
+      {
+        source: '/private/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow, noarchive',
+          },
+        ],
+      },
       {
         source: '/:locale(en|zh)/private/:path*',
         headers: [

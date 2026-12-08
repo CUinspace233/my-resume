@@ -1,7 +1,7 @@
 {
-  "name": "Henrick Lin's Resume",
-  "short_name": "Resume",
-  "description": "Henrick Lin's Resume - Progressive Web App",
+  "name": "Henrick Lin — Full-Stack Engineer",
+  "short_name": "Henrick Lin",
+  "description": "Henrick Lin, full-stack engineer at Noah Holdings: projects, resume and notes on AI agent runtimes.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -21,8 +21,10 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["portfolio", "resume"],
+  "categories": [
+    "portfolio",
+    "resume"
+  ],
   "lang": "en",
   "dir": "ltr"
 }
-

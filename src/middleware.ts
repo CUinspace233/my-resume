@@ -107,7 +107,7 @@ export default function middleware(request: NextRequest) {
 
   const response = intlMiddleware(request);
 
-  if (/^\/(en|zh)\/private(\/|$)/.test(request.nextUrl.pathname)) {
+  if (/^\/((en|zh)\/)?private(\/|$)/.test(request.nextUrl.pathname)) {
     response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
   }
 
