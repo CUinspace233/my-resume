@@ -1,71 +1,41 @@
 import type { MetadataRoute } from 'next';
+import { blogPosts } from '@/lib/blogPosts';
+import { localeAlternates, localizedUrl, seoLocales } from '@/lib/seo';
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? 'https://www.cuinspace.com';
-const LAST_MODIFIED = new Date('2026-05-22T00:00:00.000Z');
+// Bump when the home/resume content changes meaningfully.
+const PROFILE_LAST_MODIFIED = '2026-12-08T00:00:00.000Z';
+
+type SitemapPage = {
+  path: string;
+  lastModified: string;
+  changeFrequency: NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>;
+  priority: number;
+};
+
+const pages: SitemapPage[] = [
+  { path: '', lastModified: PROFILE_LAST_MODIFIED, changeFrequency: 'monthly', priority: 1 },
+  {
+    path: '/resume',
+    lastModified: PROFILE_LAST_MODIFIED,
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  },
+  ...blogPosts.map(post => ({
+    path: `/${post.slug}`,
+    lastModified: post.modifiedTime ?? post.publishedTime,
+    changeFrequency: 'yearly' as const,
+    priority: 0.7,
+  })),
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: `${BASE_URL}/en`, lastModified: new Date(), changeFrequency: 'monthly', priority: 1 },
-    { url: `${BASE_URL}/zh`, lastModified: new Date(), changeFrequency: 'monthly', priority: 1 },
-    {
-      url: `${BASE_URL}/en/resume`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/zh/resume`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/en/blog/agent-runtime-anatomy`,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-      alternates: {
-        languages: {
-          en: `${BASE_URL}/en/blog/agent-runtime-anatomy`,
-          zh: `${BASE_URL}/zh/blog/agent-runtime-anatomy`,
-        },
-      },
-    },
-    {
-      url: `${BASE_URL}/zh/blog/agent-runtime-anatomy`,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-      alternates: {
-        languages: {
-          en: `${BASE_URL}/en/blog/agent-runtime-anatomy`,
-          zh: `${BASE_URL}/zh/blog/agent-runtime-anatomy`,
-        },
-      },
-    },
-    {
-      url: `${BASE_URL}/en/blog/multi-agent-collaboration`,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-      alternates: {
-        languages: {
-          en: `${BASE_URL}/en/blog/multi-agent-collaboration`,
-          zh: `${BASE_URL}/zh/blog/multi-agent-collaboration`,
-        },
-      },
-    },
-    {
-      url: `${BASE_URL}/zh/blog/multi-agent-collaboration`,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-      alternates: {
-        languages: {
-          en: `${BASE_URL}/en/blog/multi-agent-collaboration`,
-          zh: `${BASE_URL}/zh/blog/multi-agent-collaboration`,
-        },
-      },
-    },
-  ];
+  return pages.flatMap(page =>
+    seoLocales.map(locale => ({
+      url: localizedUrl(locale, page.path),
+      lastModified: new Date(page.lastModified),
+      changeFrequency: page.changeFrequency,
+      priority: page.priority,
+      alternates: { languages: localeAlternates(page.path) },
+    }))
+  );
 }

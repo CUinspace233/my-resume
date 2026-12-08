@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: NrglResumePageProps): Promise
   const isChinese = locale === 'zh';
 
   return {
-    title: isChinese ? '诺日格拉 — 个人简历' : 'Nora — Resume',
+    title: { absolute: isChinese ? '诺日格拉 — 个人简历' : 'Nora — Resume' },
     description: isChinese
       ? '诺日格拉的教育背景、实习经历与校园经历。'
       : "Nora's education, internship experience, and campus experience.",

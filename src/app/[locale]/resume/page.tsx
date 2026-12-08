@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import ResumePageClient from '@/components/ResumePageClient';
+import { createPageJsonLd, createPageMetadata, JsonLdScript } from '@/lib/seo';
 
 type ResumePageProps = {
   params: Promise<{ locale: string }>;
@@ -8,11 +9,7 @@ type ResumePageProps = {
 
 export async function generateMetadata({ params }: ResumePageProps): Promise<Metadata> {
   const { locale } = await params;
-  return {
-    alternates: {
-      canonical: `${process.env.NEXT_PUBLIC_BASE_URL ?? 'https://www.cuinspace.com'}/${locale}/resume`,
-    },
-  };
+  return createPageMetadata('resume', locale);
 }
 
 export default async function ResumePage({ params, searchParams }: ResumePageProps) {
@@ -20,5 +17,10 @@ export default async function ResumePage({ params, searchParams }: ResumePagePro
   const resolvedSearchParams = await searchParams;
   const isPrintMode = resolvedSearchParams.print === '1' || resolvedSearchParams.pdf === '1';
 
-  return <ResumePageClient locale={locale} isPrintMode={isPrintMode} />;
+  return (
+    <>
+      {isPrintMode ? null : <JsonLdScript data={createPageJsonLd('resume', locale)} />}
+      <ResumePageClient locale={locale} isPrintMode={isPrintMode} />
+    </>
+  );
 }

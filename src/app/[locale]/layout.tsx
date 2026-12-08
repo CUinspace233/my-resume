@@ -1,43 +1,36 @@
 import type { Metadata, Viewport } from 'next';
+import { GeistSans } from 'geist/font/sans';
+import { GeistMono } from 'geist/font/mono';
+import '@fontsource/noto-sans-sc/chinese-simplified-400.css';
+import '@fontsource/noto-sans-sc/chinese-simplified-500.css';
+import '@fontsource/noto-sans-sc/chinese-simplified-700.css';
 import IntlProvider from '@/components/IntlProvider';
 import { locales, type AppLocale } from '@/i18n/config';
 import { getAppMessages } from '@/lib/messages';
+import { htmlLang, normalizeSeoLocale, siteName, siteUrl } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? 'https://www.cuinspace.com';
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
+export async function generateMetadata(): Promise<Metadata> {
+  // Page-level metadata (title, description, canonical, OG) is set by each page.
   return {
-    title: 'Henrick Lin — Full-Stack Engineer',
-    description: 'Full-stack engineer at UNSW Sydney. React, Next.js, Python, FastAPI.',
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: `${siteName} — Full-Stack Engineer`,
+      template: `%s | ${siteName}`,
+    },
+    applicationName: siteName,
     manifest: '/manifest.json',
     icons: {
-      icon: [{ url: '/smallsizeavatar.png', sizes: '16x16', type: 'image/png' }],
+      icon: [{ url: '/smallsizeavatar.png', sizes: '192x192', type: 'image/png' }],
       apple: [{ url: '/smallsizeavatar.png', sizes: '192x192', type: 'image/png' }],
     },
     appleWebApp: {
       capable: true,
       statusBarStyle: 'default',
-      title: 'Henrick Lin',
+      title: siteName,
     },
     formatDetection: {
       telephone: false,
-    },
-    alternates: {
-      canonical: `${BASE_URL}/${locale}`,
-      languages: {
-        en: `${BASE_URL}/en`,
-        zh: `${BASE_URL}/zh`,
-      },
-    },
-    openGraph: {
-      type: 'website',
-      siteName: 'Henrick Lin',
-      title: 'Henrick Lin — Full-Stack Engineer',
-      description: 'Full-stack engineer at UNSW Sydney. React, Next.js, Python, FastAPI.',
-      url: `${BASE_URL}/${locale}`,
-      locale: locale === 'zh' ? 'zh_CN' : 'en_US',
     },
   };
 }
@@ -45,8 +38,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   viewportFit: 'cover',
   themeColor: '#ffffff',
 };
@@ -66,7 +57,7 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export default async function RootLayout({ children, params }: Props) {
+export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
 
   if (!isSupportedLocale(locale)) {
@@ -76,10 +67,21 @@ export default async function RootLayout({ children, params }: Props) {
   const messages = await getAppMessages(locale);
 
   return (
-    <div lang={locale}>
-      <IntlProvider locale={locale} messages={messages} timeZone="UTC">
-        {children}
-      </IntlProvider>
-    </div>
+    <html
+      lang={htmlLang(normalizeSeoLocale(locale))}
+      suppressHydrationWarning
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
+    >
+      <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{localStorage.removeItem('theme');var r=document.documentElement;var m=window.matchMedia('(prefers-color-scheme: dark)');var a=function(d){r.classList.toggle('dark',d)};a(m.matches);m.addEventListener('change',function(e){a(e.matches)})}catch(e){}})();`,
+          }}
+        />
+        <IntlProvider locale={locale} messages={messages} timeZone="UTC">
+          {children}
+        </IntlProvider>
+      </body>
+    </html>
   );
 }
