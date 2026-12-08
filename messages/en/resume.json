@@ -28,20 +28,55 @@
       "degree": "Bachelor of Computer Science (WES iGPA: 4.0/4.0, WAM: 83.5)",
       "period": "Feb 2024 - Jun 2026",
       "relevantCourses": "Relevant Courses",
-      "courses": "Web Front-End Programming (96), Software Engineering Fundamentals (96), Computer Systems Fundamentals (87), Programming Fundamentals (85), Data Structures and Algorithms (Distinction), Object-Oriented Programming (Distinction), Software Construction: Techniques and Tools (Distinction), Extended Security Engineering and Cyber Security, Database Systems"
+      "courses": "Web Front-End Programming (96), Software Engineering Fundamentals (96), Computer Systems Fundamentals (87), Programming Fundamentals (85), Data Structures & Algorithms (Distinction), Object-Oriented Programming (Distinction), Database Systems, Security Engineering"
     },
     "experience": {
       "title": "Work Experience",
       "projectsLabel": "Projects:",
       "items": [
         {
+          "id": "noah-holdings",
+          "company": "Noah Holdings",
+          "position": "Full-Stack Engineer",
+          "period": "Jun 2026 - Present",
+          "achievements": [],
+          "projects": [
+            {
+              "id": "noah-mind",
+              "title": "Noah Mind – Global AI Client-Companion Platform",
+              "repoUrl": null,
+              "repoName": null,
+              "technologies": [
+                "Next.js",
+                "TypeScript",
+                "Python",
+                "LangGraph",
+                "Java",
+                "Spring Boot 3",
+                "MCP",
+                "MySQL"
+              ],
+              "description": [
+                "Engineered a four-repo enterprise AI Agent platform (Next.js BFF, Python LangGraph Agent, Java MCP Server, and Spring Boot 3 domain services) with three-layer BFF auth isolation, SSE streaming orchestration, checkpoint recovery, and 5-level end-to-end latency tracing.",
+                "Built a finance-grade Human-in-the-Loop controlled write flow: mutations require an authoritative read-only preview card (isolated from editable forms) and signed confirmation tokens (validating user, turn, preview version, and idempotency key) re-verified by Java; backed by an operation_id idempotency ledger guaranteeing zero unconfirmed writes and safe timeout reconciliation.",
+                "Adopted a contract-driven cross-language architecture where Java serves as the single source of truth for AI parameters and rules, consumed by Python with fail-closed version checks; registered multi-region MCP tool catalogs and maintained domain Agent Skills.",
+                "Developed a two-stage LLM research content pipeline (Digest extraction -> Persona multi-channel drafting) with anti-hallucination numeric fact verification, schema validation, Trust Boundary compliance guards (hallucinated links / disclaimers), and DB-backed hot-cached prompt versioning.",
+                "Contributed to a distributed outreach engine and global multi-tenant architecture (CN/HK/SG/JP/AU/CA) using CAS optimistic locking, keyset pagination, and pre-send compliance gates; implemented tenant-scoped DB routing and soft-delete incremental precomputation for client points analytics."
+              ],
+              "projectUrl": null,
+              "siteName": null,
+              "imageUrl": null,
+              "period": null
+            }
+          ]
+        },
+        {
           "id": "cool-ai",
           "company": "Cool AI",
           "position": "AI Full-Stack / Algorithm Engineer Intern",
           "period": "Dec 2025 - May 2026",
           "achievements": [
-            "Dockerized multimodal perception models (audio / vision / speech), reducing the cost of switching between local and server environments and improving AI application delivery efficiency.",
-            "Designed model inference APIs and service startup flows with FastAPI, supporting fast integration, validation, and business scenario adoption."
+            "Dockerized multimodal perception models (audio / vision / speech) and designed unified FastAPI inference APIs and startup workflows, reducing environment switching overhead and accelerating business integration."
           ],
           "projects": [
             {
@@ -51,11 +86,9 @@
               "repoName": null,
               "technologies": ["FastAPI", "React", "Vite", "LLM", "RAG", "Qdrant"],
               "description": [
-                "Built an end-to-end document compliance review platform with FastAPI + React/Vite, covering document parsing, clause-level and full-document checks, violation annotation, and review report generation.",
-                "Designed and implemented a hybrid Rule Engine + LLM + Guardrail architecture, adding controllable constraints and output validation on top of AI generation to improve accuracy, stability, and explainability in complex compliance scenarios.",
-                "Built a RAG review pipeline using Qdrant vector search and few-shot enhancement with similar violation cases to provide dynamic grounding for the model; also refactored prompt engineering to reduce average clause-level prompt length from 15,299 to 2,918.",
-                "Designed a risk-tiered dynamic reasoning switch that enables deep reasoning only for high-risk clauses, reducing typical review time from 853s to 652s for an overall speedup of about 23.6%, reflecting technical decision-making and cost-benefit tradeoff awareness.",
-                "Built a Human-in-the-Loop feedback loop that routes reviewer labels (correct / incorrect / missed) back into the vector case library, using human review to cover AI boundaries and continuously improve false positive and false negative behavior."
+                "Built an end-to-end compliance review platform with FastAPI + React/Vite using a hybrid Rule Engine + LLM + Guardrail architecture, adding controllable constraints and output validation to improve accuracy and explainability.",
+                "Implemented a Qdrant-backed RAG pipeline with similar violation case few-shot grounding and refactored prompt engineering to reduce average clause-level prompt length from 15,299 to 2,918.",
+                "Designed a risk-tiered dynamic reasoning switch (deep reasoning for high-risk clauses only) that cut typical review time from 853s to 652s (~23.6% speedup), paired with a Human-in-the-Loop feedback loop to continuously reduce false positives and misses."
               ],
               "projectUrl": null,
               "siteName": null,
@@ -86,10 +119,8 @@
                 "i18n"
               ],
               "description": [
-                "Built the official website for an AI image/video generation platform using Vue 3 and Nuxt 3, and pushed the features to production.",
-                "Completed the migration to MongoDB, including data cleaning, schema restructuring, and frontend consumption model design, improving page rendering and content organization efficiency.",
-                "Implemented i18n internationalization, and used Nuxt SSR for SEO optimization to improve global accessibility, search engine indexing, and first-screen loading performance.",
-                "Took features from requirement breakdown and solution design to implementation, using FastAPI + SQLAlchemy + MySQL to deliver comment features and close the loop from product idea to usable functionality."
+                "Built and shipped the platform official website with Vue 3 and Nuxt 3, implementing i18n and Nuxt SSR SEO optimization to improve global accessibility, search indexing, and first-screen performance.",
+                "Completed data migration to MongoDB (cleaning, schema restructuring, and frontend consumption modeling) and delivered comment features end-to-end with FastAPI + SQLAlchemy + MySQL."
               ],
               "projectUrl": "https://www.diffus.me",
               "siteName": "www.diffus.me",
@@ -108,11 +139,9 @@
           "organization": "UNSW Artificial Intelligence Society (AISoc)",
           "position": "Director of IT",
           "achievements": [
-            "Built a Discord meeting-to-task system with Next.js 15 + FastAPI + PostgreSQL, delivering the full-stack product from requirement understanding and system design to a runnable implementation.",
-            "Designed a Discord Bot to capture voice streams, connecting audio collection, speech-to-text, and LLM task generation into an automatically running intelligent workflow.",
-            "Used Prompt Engineering to extract structured tasks and perform semantic deduplication, while supporting recursive modeling and dynamic interaction for multi-level subtasks, creating a reusable AI workflow.",
-            "Used React useTransition to optimize large state updates in complex task lists, reducing UI blocking and improving product usability under high-interaction workloads.",
-            "Maintained and continuously updated the society website (https://unswaisoc.com/) to support daily operations and external presentation."
+            "Built a Discord meeting-to-task system with Next.js 15 + FastAPI + PostgreSQL, designing a Discord Bot to capture voice streams and connect speech-to-text with automated LLM task generation.",
+            "Applied Prompt Engineering for structured task extraction, semantic deduplication, and recursive multi-level subtask modeling to create a reusable AI collaboration workflow.",
+            "Optimized large state updates in complex task lists with React useTransition to eliminate UI blocking, and maintained the society website (https://unswaisoc.com/)."
           ],
           "period": "Mar 2025 - Dec 2025",
           "repoUrl": "https://github.com/AISoc-UNSW/Ai-Society-2025-Website",
@@ -141,12 +170,10 @@
             "Zustand"
           ],
           "description": [
-            "Independently delivered an AI mock interview product from frontend/backend development to production deployment, using React + FastAPI to implement the full loop of question generation -> follow-up -> answer -> AI evaluation -> record retention.",
-            "Implemented SSE-based main-question and follow-up generation for both general interviews and resume-project technical drilling, including frontend incremental rendering, non-streaming fallback, DB flushing, and local draft recovery.",
-            "Built resume parsing with strict JSON LLM extraction to convert uploaded resumes into evidence-backed project structures, enabling project-context technical questions grounded in real resume claims.",
-            "Designed a structured AI evaluation pipeline that enforces strict JSON multi-dimensional scoring and evaluates complete follow-up conversations to improve parsability, consistency, and record reusability.",
-            "Automated RSS-driven question production with APScheduler, using LLM relevance filtering before persistence to keep generated interview content focused on high-signal topics.",
-            "Built a GitHub Actions CI/CD pipeline with automatic PR checks and SSH-based deployment after merge, demonstrating the ability to independently deliver a production-ready online product."
+            "Independently built and deployed an AI mock interview platform with React + FastAPI covering the full loop of question generation -> follow-up -> answer -> AI evaluation -> history retention.",
+            "Implemented SSE streaming question/follow-up generation with non-streaming fallback, DB persistence, and local draft recovery; added resume parsing via strict JSON LLM extraction for project-grounded technical drilling.",
+            "Designed a structured AI evaluation pipeline enforcing strict JSON multi-dimensional scoring across full follow-up transcripts for consistent, reusable feedback.",
+            "Automated RSS-driven question generation with APScheduler and LLM relevance filtering, plus a GitHub Actions CI/CD pipeline for PR checks and SSH auto-deployment."
           ],
           "projectUrl": "https://mockmate.cuinspace.com",
           "siteName": null,
@@ -173,37 +200,48 @@
         {
           "id": "languages",
           "label": "Programming Languages",
-          "items": ["Python", "TypeScript", "JavaScript", "Java", "C", "Rust", "Shell"]
+          "items": ["Python", "TypeScript", "Java", "JavaScript", "C", "Rust", "Shell"]
         },
         {
           "id": "frontend",
-          "label": "Frontend and Full-Stack Development",
+          "label": "Frontend and Full-Stack",
           "items": ["React", "Next.js", "Vue 3", "Nuxt 3", "Vite", "Tailwind CSS"]
         },
         {
           "id": "backend",
-          "label": "Backend and Service Development",
-          "items": ["FastAPI", "SQLAlchemy", "Express.js", "RESTful API", "SSE"]
+          "label": "Backend and Microservices",
+          "items": [
+            "Spring Boot 3",
+            "FastAPI",
+            "MyBatis",
+            "SQLAlchemy",
+            "MCP",
+            "SSE",
+            "RESTful API"
+          ]
         },
         {
-          "id": "dev-tools",
-          "label": "Engineering and Deployment",
-          "items": ["Git", "Linux", "Docker", "GitHub Actions", "CI/CD", "Shell Scripting"]
-        },
-        {
-          "id": "testing",
-          "label": "Testing",
-          "items": ["Jest", "JUnit", "Cypress"]
+          "id": "ai-engineering",
+          "label": "AI & Agent Engineering",
+          "items": [
+            "LLM / RAG",
+            "LangGraph",
+            "Prompt Engineering",
+            "Guardrails",
+            "Claude Code",
+            "Cursor",
+            "Codex"
+          ]
         },
         {
           "id": "databases",
           "label": "Databases and Retrieval",
-          "items": ["PostgreSQL", "MongoDB", "MySQL", "SQLite", "Qdrant", "LightRAG"]
+          "items": ["MySQL", "PostgreSQL", "MongoDB", "Redis", "Qdrant", "SQLite"]
         },
         {
-          "id": "ai-native",
-          "label": "AI Coding",
-          "items": ["Codex", "Claude Code", "Cursor"]
+          "id": "dev-tools",
+          "label": "Engineering and Testing",
+          "items": ["Docker", "Git", "Linux", "GitHub Actions", "CI/CD", "Jest", "JUnit", "Cypress"]
         }
       ]
     }

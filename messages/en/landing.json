@@ -6,7 +6,7 @@
     "resume": "Resume"
   },
   "hero": {
-    "eyebrow": "UNSW Computer Science · iGPA 4.0 · Graduating Jun 2026",
+    "eyebrow": "UNSW Computer Science · iGPA 4.0 · Class of 2026",
     "headline1": "Full-Stack Engineer",
     "headline2": "React · Next.js · Python · FastAPI",
     "subtitle": "I build web apps and AI-powered tooling — Vue/React on the front, Python/FastAPI on the back, Docker in between. Full-Stack Engineer at <noah>Noah Holdings</noah>.",
@@ -46,9 +46,26 @@
   "features": {
     "label": "Work & Projects",
     "typeLabel": {
+      "fulltime": "FULL-TIME",
       "internship": "INTERNSHIP",
       "project": "PROJECT",
       "activity": "ACTIVITY"
+    },
+    "noahHoldings": {
+      "company": "Noah Holdings · Noah Mind",
+      "role": "Full-Stack Engineer",
+      "period": "Jun 2026 – Present",
+      "description": "Enterprise global AI client-companion platform across CN/HK/SG/JP/AU/CA. Built across a four-repo architecture (Next.js BFF, Python LangGraph Agent, Java MCP, Spring Boot 3) featuring Human-in-the-Loop controlled writes with idempotency ledgers, contract-driven execution, a two-stage anti-hallucination LLM content pipeline, and a distributed outreach engine.",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "Python",
+        "LangGraph",
+        "Java",
+        "Spring Boot 3",
+        "MCP",
+        "MySQL"
+      ]
     },
     "mockMateDescription": "An AI interview training platform covering question generation, follow-ups, structured evaluation, history records, and resume-project technical drilling.",
     "codexProfileManager": {
@@ -87,7 +104,7 @@
   },
   "about": {
     "label": "About",
-    "body": "I'm a Computer Science student at UNSW Sydney, graduating June 2026. I've interned at Graviti building the marketing site for diffus.me (Vue 3, Nuxt 3, FastAPI), and at Cool AI working on model inference APIs and Docker-based deployment pipelines for multimodal models. I'm currently a Full Stack Engineer at <noah>Noah Holdings</noah>. Outside of work, I served as Director of IT at UNSW AISoc, where I built a Discord meeting-to-task system in Next.js 15 and FastAPI.",
+    "body": "Computer Science graduate from UNSW Sydney (Class of 2026). I previously interned at Graviti building the marketing site for diffus.me (Vue 3, Nuxt 3, FastAPI), and at Cool AI working on model inference APIs and Docker-based deployment pipelines for multimodal models. I'm currently a Full-Stack Engineer at <noah>Noah Holdings</noah>, building Noah Mind, an enterprise global AI client-companion platform. Previously, I served as Director of IT at UNSW AISoc, where I built a Discord meeting-to-task system in Next.js 15 and FastAPI.",
     "contact": "Get in touch",
     "viewResume": "Full Resume"
   }

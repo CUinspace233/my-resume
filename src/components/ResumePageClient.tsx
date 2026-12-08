@@ -125,14 +125,14 @@ export default function ResumePageClient({ locale, isPrintMode }: ResumePageClie
               <div className="mb-1">
                 <Experience />
               </div>
-              <div className="mb-1">
-                <Societies />
-              </div>
             </div>
 
             <div className="second-page">
               <div className="mb-1">
                 <Projects />
+              </div>
+              <div className="mb-1">
+                <Societies />
               </div>
               <div className="mb-2">
                 <Awards />
@@ -302,7 +302,7 @@ export default function ResumePageClient({ locale, isPrintMode }: ResumePageClie
         }
 
         .resume-sheet[data-pdf-mode='true'] .second-page {
-          margin-top: ${locale === 'zh' ? '64px' : '60px'} !important;
+          margin-top: 0 !important;
         }
 
         .resume-sheet[data-pdf-mode='true'] .resume-website-link {
@@ -390,6 +390,12 @@ export default function ResumePageClient({ locale, isPrintMode }: ResumePageClie
           .second-page {
             display: block;
             margin-top: 0 !important;
+          }
+
+          .second-page {
+            break-before: page;
+            page-break-before: always;
+            padding-top: 8mm !important;
           }
 
           .second-page > * {

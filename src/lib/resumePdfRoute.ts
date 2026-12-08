@@ -38,11 +38,13 @@ export async function handleResumePdfRequest(
   {
     forwardedSearchParams = [],
     getFileNames = getResumePdfFileNames,
-    getResumePath = locale => `/${locale}/resume`,
+    getResumePath = locale => (locale === 'zh' ? '/zh/resume' : '/resume'),
   }: ResumePdfRequestOptions = {}
 ) {
   const localeParam = request.nextUrl.searchParams.get('locale') ?? 'en';
   const locale = VALID_LOCALES.has(localeParam) ? localeParam : 'en';
+  const browserLocale = locale === 'zh' ? 'zh-CN' : 'en-US';
+  const acceptLanguage = locale === 'zh' ? 'zh-CN,zh;q=0.9' : 'en-US,en;q=0.9';
   let browser = null;
   let pageUrl = '';
   let pageTitle = '';
@@ -51,6 +53,10 @@ export async function handleResumePdfRequest(
     browser = await launchPdfBrowser();
     const context = await browser.newContext({
       serviceWorkers: 'block',
+      locale: browserLocale,
+      extraHTTPHeaders: {
+        'Accept-Language': acceptLanguage,
+      },
       viewport: {
         width: 1280,
         height: 1810,
