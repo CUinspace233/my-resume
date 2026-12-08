@@ -3,9 +3,10 @@
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import type { ResumeExperienceItem, ResumeProject, ResumeSocietyItem } from '@/types/resume';
+import { NOAH_GROUP_URL } from './NoahGroupLink';
 
 interface CardData {
-  type: 'internship' | 'project' | 'activity';
+  type: 'fulltime' | 'internship' | 'project' | 'activity';
   company: string;
   role: string;
   period: string;
@@ -17,9 +18,12 @@ interface CardData {
   imageBg?: string;
   imageLabel?: string;
   imageFill?: boolean;
+  featured?: boolean;
+  coverGlow?: string;
 }
 
-const ACCENT: Record<string, string> = {
+const ACCENT: Record<CardData['type'], string> = {
+  fulltime: '#059669',
   internship: '#0a72ef',
   project: '#ff5b4f',
   activity: '#de1d8d',
@@ -34,15 +38,26 @@ function FeatureCard({ card, typeLabel }: { card: CardData; typeLabel: string })
   return (
     <Tag
       {...linkProps}
-      className="flex flex-col rounded-xl bg-white dark:bg-[#111] overflow-hidden transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5 cursor-pointer"
+      className={`flex flex-col rounded-xl bg-white dark:bg-[#111] overflow-hidden transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5 cursor-pointer ${
+        card.featured ? 'sm:col-span-2 sm:flex-row' : ''
+      }`}
       style={{ boxShadow: 'var(--card-shadow)', textDecoration: 'none' }}
     >
       {/* Cover image */}
       {(card.imageUrl || card.imageLabel) && (
         <div
-          className="relative w-full h-36 overflow-hidden flex items-center justify-center"
+          className={`relative overflow-hidden flex items-center justify-center ${
+            card.featured ? 'w-full h-36 sm:w-72 md:w-80 sm:h-auto shrink-0' : 'w-full h-36'
+          }`}
           style={{ background: card.imageBg ?? '#fff' }}
         >
+          {card.coverGlow && (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 pointer-events-none"
+              style={{ background: card.coverGlow }}
+            />
+          )}
           {card.imageLabel && card.imageUrl ? (
             <div className="flex items-center gap-3 z-10">
               <div className="relative w-14 h-14 shrink-0">
@@ -71,7 +86,14 @@ function FeatureCard({ card, typeLabel }: { card: CardData; typeLabel: string })
             </span>
           )}
           {/* Gradient fade into card body */}
-          <div className="absolute bottom-0 left-0 right-0 h-4 pointer-events-none bg-gradient-to-b from-transparent to-white dark:to-[#111]" />
+          <div
+            className={`absolute bottom-0 left-0 right-0 h-4 pointer-events-none bg-gradient-to-b from-transparent to-white dark:to-[#111] ${
+              card.featured ? 'sm:hidden' : ''
+            }`}
+          />
+          {card.featured && (
+            <div className="hidden sm:block absolute top-0 bottom-0 right-0 w-4 pointer-events-none bg-gradient-to-r from-transparent to-white dark:to-[#111]" />
+          )}
         </div>
       )}
 
@@ -183,10 +205,18 @@ export default function FeatureCards() {
   const projData = proj.raw('items') as ResumeProject[];
   const socData = soc.raw('items') as ResumeSocietyItem[];
 
-  const typeLabels = {
+  const typeLabels: Record<CardData['type'], string> = {
+    fulltime: t('typeLabel.fulltime'),
     internship: t('typeLabel.internship'),
     project: t('typeLabel.project'),
     activity: t('typeLabel.activity'),
+  };
+  const noahHoldings = t.raw('noahHoldings') as {
+    company: string;
+    role: string;
+    period: string;
+    description: string;
+    technologies: string[];
   };
   const codexProfileManager = t.raw('codexProfileManager') as {
     title: string;
@@ -202,14 +232,32 @@ export default function FeatureCards() {
     technologies: string[];
   };
 
+  const coolAi = expData.find(item => item.id === 'cool-ai') ?? expData[0];
+  const graviti = expData.find(item => item.id === 'graviti') ?? expData[1];
+
   const cards: CardData[] = [
+    // Noah Holdings full-time (featured full-width card)
+    {
+      type: 'fulltime',
+      company: noahHoldings.company,
+      role: noahHoldings.role,
+      period: noahHoldings.period,
+      description: noahHoldings.description,
+      tech: noahHoldings.technologies,
+      url: NOAH_GROUP_URL,
+      imageUrl: '/noah-mind-mark.svg',
+      imageBg: '#141416',
+      imageLabel: 'Noah Mind',
+      featured: true,
+      coverGlow: 'radial-gradient(circle at 50% 0%, rgba(255, 105, 0, 0.16), transparent 72%)',
+    },
     // Cool AI internship
     {
       type: 'internship',
-      company: expData[0]?.company ?? 'Cool AI',
-      role: expData[0]?.position ?? '',
-      period: expData[0]?.period ?? '',
-      description: expData[0]?.achievements?.[0] ?? '',
+      company: coolAi?.company ?? 'Cool AI',
+      role: coolAi?.position ?? '',
+      period: coolAi?.period ?? '',
+      description: coolAi?.achievements?.[0] ?? '',
       tech: ['Python', 'FastAPI', 'Docker', 'Multimodal AI'],
       imageUrl: '/cool-ai-logo.png',
       imageBg: '#1f1f1f',
@@ -217,12 +265,12 @@ export default function FeatureCards() {
     // Graviti internship
     {
       type: 'internship',
-      company: expData[1]?.company ?? 'Graviti',
-      role: expData[1]?.position ?? '',
-      period: expData[1]?.period ?? '',
-      description: expData[1]?.projects?.[0]?.description?.[0] ?? '',
-      tech: expData[1]?.projects?.[0]?.technologies?.slice(0, 5) ?? [],
-      url: expData[1]?.projects?.[0]?.projectUrl,
+      company: graviti?.company ?? 'Graviti',
+      role: graviti?.position ?? '',
+      period: graviti?.period ?? '',
+      description: graviti?.projects?.[0]?.description?.[0] ?? '',
+      tech: graviti?.projects?.[0]?.technologies?.slice(0, 5) ?? [],
+      url: graviti?.projects?.[0]?.projectUrl,
       imageUrl: '/graviti-logo.png',
       imageBg: '#fff',
     },

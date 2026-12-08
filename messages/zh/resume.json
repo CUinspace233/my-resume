@@ -28,20 +28,55 @@
       "degree": "计算机科学学士 (WES iGPA: 4.0/4.0, WAM加权平均: 83.5)",
       "period": "2024年2月 - 2026年6月 (三年制本科)",
       "relevantCourses": "相关课程",
-      "courses": "Web前端编程 (96), 软件工程基础 (96), 计算机系统基础 (87), 编程基础 (85), 数据结构与算法 (Distinction), 面向对象编程 (Distinction), 软件构建：技术与工具 (Distinction), (进阶)安全工程与网络安全, 数据库系统"
+      "courses": "Web前端编程 (96), 软件工程基础 (96), 计算机系统基础 (87), 编程基础 (85), 数据结构与算法 (Distinction), 面向对象编程 (Distinction), 数据库系统, 安全工程与网络安全"
     },
     "experience": {
       "title": "工作经历",
       "projectsLabel": "项目：",
       "items": [
         {
+          "id": "noah-holdings",
+          "company": "诺亚控股",
+          "position": "全栈开发工程师",
+          "period": "2026年6月 - 至今",
+          "achievements": [],
+          "projects": [
+            {
+              "id": "noah-mind",
+              "title": "Noah Mind – 全球 AI 客户陪伴平台",
+              "repoUrl": null,
+              "repoName": null,
+              "technologies": [
+                "Next.js",
+                "TypeScript",
+                "Python",
+                "LangGraph",
+                "Java",
+                "Spring Boot 3",
+                "MCP",
+                "MySQL"
+              ],
+              "description": [
+                "参与四端解耦的企业级 AI Agent 平台研发（Next.js BFF、Python LangGraph Agent、Java MCP Server 与 Spring Boot 3 领域服务），打通三层鉴权隔离、SSE 流式会话编排、检查点恢复与五级全链路耗时追踪。",
+                "落地金融级 Human-in-the-Loop 受控写入闭环：强制写操作经由权威只读预览卡（与可编辑表单隔离）与签名确认凭证（校验身份、当前回合、预览版本与幂等键）后由 Java 领域层复核执行；结合 operation_id 幂等账本保障未确认零写入、超时核对原回执不重发。",
+                "参与跨语言实时契约驱动架构（Contract-Driven）：AI 业务参数与规则统一收口于 Java 真相源，Python 强消费并在版本不兼容时 Fail-Closed 阻断；在 MCP 层注册多地区业务工具目录并沉淀业务 Agent Skills。",
+                "参与构建两阶段 LLM 投研内容生成管线（Digest 核心观点提炼 → Persona 多渠道话术生成），内置防幻觉数字事实比对、Schema 校验、Trust Boundary 合规拦截（虚假链接/免责声明）及数据库热缓存 Prompt 版本治理。",
+                "参与分布式触达调度引擎与全球多租户架构（CN/HK/SG/JP/AU/CA）：基于 CAS 乐观锁防多实例重跑、Keyset 游标分页与前置合规闸门保障高并发精准触达；按租户动态路由多地区分库，并通过软删增量预计算优化全量客户权益查询性能。"
+              ],
+              "projectUrl": null,
+              "siteName": null,
+              "imageUrl": null,
+              "period": null
+            }
+          ]
+        },
+        {
           "id": "cool-ai",
           "company": "酷爱科技",
           "position": "AI 全栈/算法工程师实习生",
           "period": "2025年12月 - 2026年5月",
           "achievements": [
-            "将多模态感知模型（音频 / 视觉 / 语音）进行 Docker 化部署，降低本地与服务器环境切换成本，提升 AI 应用交付效率。",
-            "基于 FastAPI 设计模型推理接口与服务化启动流程，支持快速联调、验证与面向业务场景的接入。"
+            "将多模态感知模型（音频 / 视觉 / 语音）进行 Docker 化部署，并基于 FastAPI 设计统一模型推理接口与服务化启动流程，降低环境切换成本并加速业务联调交付。"
           ],
           "projects": [
             {
@@ -51,11 +86,9 @@
               "repoName": null,
               "technologies": ["FastAPI", "React", "Vite", "LLM", "RAG", "向量检索", "Qdrant"],
               "description": [
-                "负责基于 FastAPI + React/Vite 搭建文档合规性审查平台，覆盖文档解析、条款级/全文级检测、违规标注与审查报告生成的端到端产品闭环。",
-                "设计并实现“规则引擎 + LLM + Guardrail”混合架构，在 AI 生成能力之外加入可控约束与输出校验，提升复杂合规场景下的准确性、稳定性与可解释性。",
-                "构建 RAG 审查链路，结合 Qdrant 向量检索与相似违规案例 Few-shot 增强，为模型提供动态依据；同时重构提示词工程，将条款级平均提示词长度由 15299 压缩至 2918。",
-                "基于风险分级设计动态推理开关，仅对高风险条款开启深度推理，将典型审查耗时从 853s 降至 652s，整体提速约 23.6%，体现技术选型与成本收益权衡能力。",
-                "搭建 Human-in-the-Loop 反馈闭环，将审核人员“正确/错误/漏审”标注回流向量案例库，用人工兜底 AI 边界并持续优化误报、漏报表现。"
+                "基于 FastAPI + React/Vite 搭建端到端文档合规审查平台，设计“规则引擎 + LLM + Guardrail”混合架构，在生成能力之外增加可控约束与输出校验，提升准确性与可解释性。",
+                "构建 Qdrant 向量检索与相似违规案例 Few-shot 增强 RAG 链路，并重构提示词工程，将条款级平均提示词长度由 15299 压缩至 2918。",
+                "设计基于风险分级的动态推理开关（仅高风险条款开启深度推理），将典型审查耗时从 853s 降至 652s（提速约 23.6%）；搭建 Human-in-the-Loop 标注回流闭环持续优化误报与漏报。"
               ],
               "projectUrl": null,
               "siteName": null,
@@ -86,10 +119,8 @@
                 "i18n"
               ],
               "description": [
-                "使用 Vue 3 + Nuxt 3 搭建 AI 图像/视频生成平台的官网，并推动功能上线。",
-                "完成数据迁移至 MongoDB，包含数据清洗、结构重构与前端消费模型设计，提升页面渲染与内容组织效率。",
-                "实现 i18n 国际化，利用 Nuxt SSR 进行 SEO 优化，兼顾全球用户访问体验、搜索引擎收录与首屏加载性能。",
-                "从需求拆解、方案设计到开发落地，使用 FastAPI + SQLAlchemy + MySQL 完成网站评论功能，具备从产品想法到可用功能的闭环交付能力。"
+                "使用 Vue 3 + Nuxt 3 搭建平台官网并上线，落地 i18n 国际化与 Nuxt SSR SEO 优化，兼顾全球用户访问体验、搜索引擎收录与首屏性能。",
+                "完成数据迁移至 MongoDB（数据清洗、结构重构与前端消费模型设计），并基于 FastAPI + SQLAlchemy + MySQL 端到端交付网站评论功能。"
               ],
               "projectUrl": "https://www.diffus.me",
               "siteName": "www.diffus.me",
@@ -108,11 +139,9 @@
           "organization": "新南威尔士大学人工智能社团 (AISoc)",
           "position": "IT 部门负责人（Director）",
           "achievements": [
-            "基于 Next.js 15 + FastAPI + PostgreSQL 构建 Discord 会议转任务系统，完成从需求理解、系统设计到可运行产品落地的全栈交付。",
-            "设计 Discord Bot 捕获语音流，串联语音采集、语音转文字与 LLM 任务生成，搭建可自动运行的智能工作流。",
-            "通过 Prompt Engineering 实现任务结构化提取与语义去重，并支持多级子任务的递归建模与动态交互，沉淀可复用的 AI 工作链路。",
-            "使用 React useTransition 优化复杂任务列表的大量状态更新，降低界面阻塞感，提升高并发交互下的产品可用性。",
-            "维护并持续更新社团官网（https://unswaisoc.com/），支持组织日常运营与对外展示。"
+            "基于 Next.js 15 + FastAPI + PostgreSQL 构建 Discord 会议转任务系统，设计 Discord Bot 捕获语音流，串联语音转文字与 LLM 自动任务生成工作流。",
+            "通过 Prompt Engineering 实现任务结构化提取、语义去重与多级子任务递归建模，沉淀可复用的 AI 会议协作链路。",
+            "使用 React useTransition 优化复杂任务列表大批量状态更新以消除界面阻塞，并持续维护更新社团官网（https://unswaisoc.com/）。"
           ],
           "period": "2025年3月 - 12月",
           "repoUrl": "https://github.com/AISoc-UNSW/Ai-Society-2025-Website",
@@ -141,12 +170,10 @@
             "Zustand"
           ],
           "description": [
-            "独立完成 AI 模拟面试产品从前后端开发到上线部署，基于 React + FastAPI 实现“出题 → 追问 → 作答 → AI 评测 → 记录沉淀”的完整闭环。",
-            "面向通用面试与简历项目深挖训练实现 SSE 主问/追问生成，前端流式输出并提供非流式回退，同时结合后端落库与本地草稿恢复保障中断可继续。",
-            "支持简历上传解析，利用 LLM 严格 JSON 抽取项目信息，将简历内容结构化为可追问的项目上下文，生成基于简历项目的技术问题。",
-            "设计结构化 AI 评测链路，强制 LLM 输出严格 JSON 多维评分，并在追问模式下基于完整对话历史统一评估，提升结果可解析性、一致性与记录复用性。",
-            "通过 APScheduler 定时抓取 RSS 新闻并自动生成面试题，结合 LLM 相关度过滤后入库，保证生成内容聚焦高价值技术话题。",
-            "搭建基于 GitHub Actions 的 CI/CD 流水线，实现 PR 自动检查与合并后 SSH 自动部署，具备独立交付线上可用产品能力。"
+            "独立完成 React + FastAPI 全栈开发与上线部署，构建“出题 → 追问 → 作答 → AI 评测 → 记录沉淀”的完整模拟面试闭环。",
+            "实现 SSE 流式主问/追问生成与非流式回退，结合后端落库与本地草稿恢复保障中断可续；支持简历上传解析，利用 LLM 严格 JSON 抽取项目结构用于技术深挖。",
+            "设计结构化 AI 评测链路，强制输出严格 JSON 多维评分并在追问模式下基于完整对话历史统一评估，提升结果一致性与复用性。",
+            "通过 APScheduler 定时抓取 RSS 资讯并结合 LLM 相关度过滤自动产题；搭建 GitHub Actions CI/CD 流水线实现 PR 自动检查与合并后 SSH 自动部署。"
           ],
           "projectUrl": "https://mockmate.cuinspace.com",
           "siteName": null,
@@ -173,7 +200,7 @@
         {
           "id": "languages",
           "label": "编程语言",
-          "items": ["Python", "TypeScript", "JavaScript", "Java", "C", "Rust", "Shell"]
+          "items": ["Python", "TypeScript", "Java", "JavaScript", "C", "Rust", "Shell"]
         },
         {
           "id": "frontend",
@@ -182,28 +209,39 @@
         },
         {
           "id": "backend",
-          "label": "后端与服务开发",
-          "items": ["FastAPI", "SQLAlchemy", "Express.js", "RESTful API", "SSE"]
+          "label": "后端与微服务",
+          "items": [
+            "Spring Boot 3",
+            "FastAPI",
+            "MyBatis",
+            "SQLAlchemy",
+            "MCP",
+            "SSE",
+            "RESTful API"
+          ]
         },
         {
-          "id": "dev-tools",
-          "label": "工程化与部署",
-          "items": ["Git", "Linux", "Docker", "GitHub Actions", "CI/CD", "Shell Scripting"]
-        },
-        {
-          "id": "testing",
-          "label": "测试",
-          "items": ["Jest", "JUnit", "Cypress"]
+          "id": "ai-engineering",
+          "label": "AI 与 Agent 工程",
+          "items": [
+            "LLM / RAG",
+            "LangGraph",
+            "Prompt Engineering",
+            "Guardrails",
+            "Claude Code",
+            "Cursor",
+            "Codex"
+          ]
         },
         {
           "id": "databases",
           "label": "数据库与检索",
-          "items": ["PostgreSQL", "MongoDB", "MySQL", "SQLite", "Qdrant", "LightRAG"]
+          "items": ["MySQL", "PostgreSQL", "MongoDB", "Redis", "Qdrant", "SQLite"]
         },
         {
-          "id": "ai-native",
-          "label": "AI Coding",
-          "items": ["Codex", "Claude Code", "Cursor"]
+          "id": "dev-tools",
+          "label": "工程化与测试",
+          "items": ["Docker", "Git", "Linux", "GitHub Actions", "CI/CD", "Jest", "JUnit", "Cypress"]
         }
       ]
     }
