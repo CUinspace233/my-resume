@@ -6,7 +6,7 @@ export function PrivateToolNotConfigured() {
       <div className="mx-auto max-w-xl rounded-lg border border-black/10 bg-white p-6 shadow-sm">
         <h1 className="text-xl font-semibold">Private tool is not configured</h1>
         <p className="mt-2 text-sm text-[#666]">
-          Set PRIVATE_RESUME_PASSWORD before using this page.
+          Set PRIVATE_RESUME_PASSWORD and PRIVATE_RESUME_SESSION_SECRET before using this page.
         </p>
       </div>
     </main>

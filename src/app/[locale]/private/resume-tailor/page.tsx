@@ -1,4 +1,4 @@
-import { hasPrivateResumeAccess, isPrivatePasswordConfigured } from '@/lib/privateAuth';
+import { hasPrivateResumeAccess, isPrivateAuthConfigured } from '@/lib/privateAuth';
 import { getBaseResume } from '@/lib/messages';
 import PrivateResumeTailorClient from '@/components/private/PrivateResumeTailorClient';
 import { connection } from 'next/server';
@@ -14,7 +14,7 @@ export default async function PrivateResumeTailorPage({ params }: PageProps) {
 
   const { locale } = await params;
   const hasAccess = await hasPrivateResumeAccess();
-  const passwordConfigured = isPrivatePasswordConfigured();
+  const passwordConfigured = isPrivateAuthConfigured();
   const baseResume = passwordConfigured && hasAccess ? await getBaseResume(locale) : null;
 
   return (
