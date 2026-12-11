@@ -1,31 +1,33 @@
 import { cookies } from 'next/headers';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
+import {
+  getPrivateResumeAuthConfig,
+  issuePrivateResumeSession,
+  matchesPrivateResumePassword,
+  privateResumeSessionMaxAge,
+  verifyPrivateResumeSession,
+} from './privateResumeSession';
 
 export const privateResumeCookieName = 'private_resume_access';
-export const privateResumeCookieMaxAge = 60 * 60 * 4;
 export const noIndexHeaderValue = 'noindex, nofollow, noarchive';
 
-function getPrivatePassword() {
-  return process.env.PRIVATE_RESUME_PASSWORD;
+export function isPrivateAuthConfigured() {
+  return getPrivateResumeAuthConfig() !== null;
 }
 
-export function isPrivatePasswordConfigured() {
-  return Boolean(getPrivatePassword());
-}
-
-export function isValidPrivatePassword(password: string) {
-  const expectedPassword = getPrivatePassword();
-  return Boolean(expectedPassword) && password === expectedPassword;
+function hasValidSession(token?: string) {
+  const config = getPrivateResumeAuthConfig();
+  return config !== null && verifyPrivateResumeSession(token, config.signingKey);
 }
 
 export async function hasPrivateResumeAccess() {
   const cookieStore = await cookies();
-  return cookieStore.get(privateResumeCookieName)?.value === '1';
+  return hasValidSession(cookieStore.get(privateResumeCookieName)?.value);
 }
 
 export function requestHasPrivateResumeAccess(request: NextRequest) {
-  return request.cookies.get(privateResumeCookieName)?.value === '1';
+  return hasValidSession(request.cookies.get(privateResumeCookieName)?.value);
 }
 
 export function createNoIndexHeaders(headers?: HeadersInit) {
@@ -51,12 +53,23 @@ export function unauthorizedPrivateJson() {
   return privateJson({ error: 'Unauthorized' }, { status: 401 });
 }
 
-export function setPrivateAccessCookie(response: NextResponse) {
-  response.cookies.set(privateResumeCookieName, '1', {
+export function setPrivateAccessCookie(response: NextResponse, password: unknown) {
+  const config = getPrivateResumeAuthConfig();
+  if (
+    !config ||
+    typeof password !== 'string' ||
+    !password ||
+    !matchesPrivateResumePassword(password, config.password)
+  ) {
+    return false;
+  }
+
+  response.cookies.set(privateResumeCookieName, issuePrivateResumeSession(config.signingKey), {
     httpOnly: true,
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production',
     path: '/',
-    maxAge: privateResumeCookieMaxAge,
+    maxAge: privateResumeSessionMaxAge,
   });
+  return true;
 }

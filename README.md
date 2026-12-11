@@ -88,6 +88,20 @@ This project is configured to be deployed on Vercel. Each push to the main branc
 
 Visit [https://your-resume-website.vercel.app](https://your-resume-website.vercel.app) to view the live version.
 
+### Private résumé editor sessions
+
+Before deploying, set `PRIVATE_RESUME_PASSWORD` and `PRIVATE_RESUME_SESSION_SECRET` in the
+server environment (including each Vercel environment where the private editor should be
+available). Generate a separate secret per environment with `openssl rand -hex 32`.
+Keep the secret server-side; do not commit it or give it a `NEXT_PUBLIC_` prefix.
+
+The private editor stays locked when either setting is missing or the secret is malformed.
+Existing logins must sign in again after the upgrade. Sessions expire after four hours;
+rotating either setting and deploying it to every serving instance invalidates all prior
+sessions. Public pages and the JSON/PDF export formats are unchanged.
+
+Run the session regression tests with Node.js 22.18+ using `node --test scripts/private-resume-session.test.mjs`.
+
 ## License
 
 [MIT](LICENSE)
